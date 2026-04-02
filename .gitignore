@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+map-app/node_modules/
+map-app/dist/
+
+# dbt
+texas_conflicts_dbt/target/
+texas_conflicts_dbt/dbt_packages/
+texas_conflicts_dbt/logs/
+
+# OS
+.DS_Store
+
+# Env
+.env

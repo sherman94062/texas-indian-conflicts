@@ -1,0 +1,12 @@
+texas_conflicts:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: arthursherman
+      pass: ''
+      dbname: texas_conflicts
+      schema: public
+      threads: 4

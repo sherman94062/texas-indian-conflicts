@@ -1,0 +1,36 @@
+name: 'texas_conflicts_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'texas_conflicts'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  texas_conflicts_dbt:
+    texas_conflicts_raw:
+      +column_types:
+        year: integer
+        decade: integer
+        latitude: numeric(9,6)
+        longitude: numeric(9,6)
+        us_casualties: integer
+        native_casualties: integer
+
+models:
+  texas_conflicts_dbt:
+    staging:
+      +materialized: view
+    dimensions:
+      +materialized: table
+    facts:
+      +materialized: table
