@@ -22,7 +22,7 @@ function Field({ label, children }) {
   )
 }
 
-export default function ConflictDetail({ conflict, onClose }) {
+export default function ConflictDetail({ conflict, onClose, homeAddress }) {
   if (!conflict) return null
   const c = conflict
 
@@ -147,6 +147,62 @@ export default function ConflictDetail({ conflict, onClose }) {
           <div>
             <div className="text-gray-500 text-xs uppercase tracking-wide font-medium mb-1.5">Description</div>
             <p className="text-gray-700 leading-relaxed">{c.description}</p>
+          </div>
+        )}
+
+        {/* Travel & Hotels */}
+        {lat != null && lon != null && (
+          <div className="bg-green-50 border border-green-200 rounded-lg p-3 space-y-3">
+            <div className="text-green-800 text-xs uppercase tracking-wide font-medium">Plan a Visit</div>
+
+            {homeAddress ? (
+              <a
+                href={`https://www.google.com/maps/dir/${encodeURIComponent(homeAddress)}/${lat},${lon}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-white border border-green-300 rounded-lg px-3 py-2 hover:bg-green-100 transition-colors"
+              >
+                <span className="text-lg">🚗</span>
+                <div>
+                  <div className="text-green-900 text-sm font-medium">Driving Directions</div>
+                  <div className="text-green-600 text-xs">From {homeAddress}</div>
+                </div>
+              </a>
+            ) : (
+              <div className="text-green-700 text-xs italic">
+                Enter your address above to get driving directions
+              </div>
+            )}
+
+            <a
+              href={`https://www.google.com/maps/search/hotels+near+${lat},${lon}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 bg-white border border-green-300 rounded-lg px-3 py-2 hover:bg-green-100 transition-colors"
+            >
+              <span className="text-lg">🏨</span>
+              <div>
+                <div className="text-green-900 text-sm font-medium">Nearby Hotels</div>
+                <div className="text-green-600 text-xs">
+                  {c.county ? `Hotels near ${c.county} County` : 'Search nearby accommodations'}
+                </div>
+              </div>
+            </a>
+
+            <a
+              href={`https://www.google.com/maps/search/restaurants+near+${lat},${lon}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 bg-white border border-green-300 rounded-lg px-3 py-2 hover:bg-green-100 transition-colors"
+            >
+              <span className="text-lg">🍽️</span>
+              <div>
+                <div className="text-green-900 text-sm font-medium">Nearby Restaurants</div>
+                <div className="text-green-600 text-xs">
+                  {c.county ? `Dining near ${c.county} County` : 'Search nearby dining'}
+                </div>
+              </div>
+            </a>
           </div>
         )}
 

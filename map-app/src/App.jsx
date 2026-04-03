@@ -14,6 +14,7 @@ function App() {
   const [filters, setFilters] = useState({})
   const [filterOptions, setFilterOptions] = useState({ tribes: [], forces: [], outcomes: [], decades: [] })
   const [loading, setLoading] = useState(true)
+  const [homeAddress, setHomeAddress] = useState(() => localStorage.getItem('homeAddress') || '')
 
   useEffect(() => {
     fetchFilterOptions()
@@ -54,8 +55,25 @@ function App() {
   return (
     <div className="flex flex-col h-screen">
       <header className="bg-amber-900 text-white px-4 py-3 shadow-lg flex-none">
-        <h1 className="text-xl font-bold">Texas Indian Conflicts (1820–1890)</h1>
-        <p className="text-amber-200 text-sm">Interactive map of armed conflicts between American Indians and settlers/soldiers</p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-xl font-bold">Texas Indian Conflicts (1820–1890)</h1>
+            <p className="text-amber-200 text-sm">Interactive map of armed conflicts between American Indians and settlers/soldiers</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <label className="text-amber-200 text-xs whitespace-nowrap">Your address:</label>
+            <input
+              type="text"
+              value={homeAddress}
+              onChange={e => {
+                setHomeAddress(e.target.value)
+                localStorage.setItem('homeAddress', e.target.value)
+              }}
+              placeholder="e.g. 123 Main St, Austin, TX"
+              className="bg-amber-800 border border-amber-600 text-white placeholder-amber-400 rounded px-2 py-1 text-sm w-64 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+        </div>
       </header>
 
       <QueryBox onResults={handleQueryResults} onClear={handleClearQuery} />
@@ -81,6 +99,7 @@ function App() {
             <ConflictDetail
               conflict={selectedConflict}
               onClose={() => setSelectedConflict(null)}
+              homeAddress={homeAddress}
             />
           )}
         </div>
